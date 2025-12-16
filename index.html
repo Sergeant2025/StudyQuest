@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Study Quest</title>
+
+  <!-- Styles & PWA -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.png" type="image/png">
+  <meta name="theme-color" content="#4CAF50">
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js"></script>
+</head>
+
+<body>
+
+<h1>🎓 Study Quest</h1>
+
+<button onclick="toggleMode()">🌙 Toggle Mode</button>
+
+<h2>Level: <span id="levelValue">1</span></h2>
+<h3>Score: <span id="scoreValue">0</span></h3>
+
+<button onclick="completeTask()">✅ Complete Homework</button>
+
+<hr>
+
+<h2>❓ Quiz</h2>
+<p>What is 5 × 4?</p>
+<button onclick="quizAnswer(20)">20</button>
+<button onclick="quizAnswer(10)">10</button>
+
+<hr>
+
+<h2>📚 Homework List</h2>
+<input id="hw" placeholder="Enter homework">
+<button onclick="addHomework()">Add</button>
+<ul id="hwList"></ul>
+
+<hr>
+
+<h2>🎨 Themes</h2>
+<button onclick="changeTheme('#FFEB3B')">Yellow</button>
+<button onclick="changeTheme('#BBDEFB')">Blue</button>
+<button onclick="changeTheme('#C8E6C9')">Green</button>
+
+<hr>
+
+<h2>📈 Progress</h2>
+<progress id="progress" value="0" max="100"></progress>
+
+<hr>
+
+<h2>🔐 Login</h2>
+<input id="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<br><br>
+<button onclick="signup()">Sign Up</button>
+<button onclick="login()">Login</button>
+<button onclick="logout()">Logout</button>
+
+<audio id="ding" src="ding.mp3"></audio>
+
+<!-- App logic -->
+<script src="app.js"></script>
+
+</body>
+</html>
